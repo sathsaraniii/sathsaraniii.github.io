@@ -3,8 +3,6 @@ export function openEmail(email: string) {
   const gmailUrl =
     `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
 
-  let timeoutId: number;
-
   function cleanup() {
     window.clearTimeout(timeoutId);
 
@@ -30,13 +28,13 @@ export function openEmail(email: string) {
   );
 
   // Attempt Gmail fallback after 1.5 seconds
-  timeoutId = window.setTimeout(() => {
+  const timeoutId = window.setTimeout(() => {
     cleanup();
 
     if (!document.hidden && document.hasFocus()) {
         window.open(gmailUrl, "_blank", "noopener,noreferrer");
     }
-    
+
   }, 1500);
 
   // Attempt to open the default email application
