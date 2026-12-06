@@ -1,6 +1,7 @@
 import Hero from "@/components/sections/Hero";
 import Navbar from "@/components/layout/Navbar";
 import About from "@/components/sections/About";
+import Experience from "@/components/sections/Experience";
 
 export default function Home() {
   return (
@@ -11,13 +12,7 @@ export default function Home() {
 
         <Hero />
         <About />
-
-        <section
-          id="experience"
-          className="flex min-h-screen scroll-mt-28 items-center justify-center"
-        >
-          <h2 className="text-4xl font-bold">Experience</h2>
-        </section>
+        <Experience />
 
         <section
           id="projects"
