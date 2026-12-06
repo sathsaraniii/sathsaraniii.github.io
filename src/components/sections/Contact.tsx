@@ -66,12 +66,12 @@ export default function Contact() {
       className="relative scroll-mt-24 overflow-hidden px-6 py-24 sm:py-32"
     >
       {/* Decorative background */}
-      <div
+      {/* <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
       >
         <div className="absolute bottom-0 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]" />
-      </div>
+      </div> */}
 
       <div className="relative mx-auto max-w-6xl">
 

@@ -14,20 +14,6 @@ export default function Hero() {
       id="home"
       className="relative flex min-h-screen items-center overflow-hidden px-6 pb-16 pt-32"
     >
-        {/* Decorative background */}
-            <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            >
-            {/* Purple glow */}
-            <div className="absolute -right-20 top-20 h-96 w-96 rounded-full bg-primary/20 blur-[120px]" />
-
-            {/* Blue glow */}
-            <div className="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-secondary/15 blur-[120px]" />
-
-            {/* Grid pattern */}
-            <div className="hero-grid absolute inset-0" />
-            </div>
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-2">
 

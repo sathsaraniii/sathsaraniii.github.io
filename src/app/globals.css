@@ -37,11 +37,54 @@ html {
   color-scheme: dark;
 }
 
+
+
+
 body {
-  background: var(--background);
+  background-color: var(--background);
+
+  background-image:
+    /* Horizontal grid lines */
+    linear-gradient(
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+
+    /* Vertical grid lines */
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+
+    /* Purple glow on the right */
+    radial-gradient(
+      ellipse 800px 400px at 100% 25%,
+      rgba(139, 92, 246, 0.18),
+      transparent 100%
+    ),
+
+    /* Blue glow on the left */
+    radial-gradient(
+      ellipse 800px 400px at 0% 75%,
+      rgba(96, 165, 250, 0.15),
+      transparent 100%
+    );
+
+  background-size:
+    40px 40px,
+    40px 40px,
+    100% 1600px,
+    100% 1600px;
+
+  background-repeat: repeat;
+
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, sans-serif;
 }
+
+
+
 
 ::selection {
   background: var(--primary);
