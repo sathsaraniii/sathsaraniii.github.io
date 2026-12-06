@@ -7,6 +7,8 @@ import { FaGithub } from "react-icons/fa";
 
 import HeroVisual from "@/components/sections/HeroVisual";
 
+import EmailLink from "@/components/ui/EmailLink";
+
 export default function Hero() {
   return (
     <MotionConfig reducedMotion="user">
@@ -90,15 +92,9 @@ export default function Hero() {
               <Mail size={22} />
             </a> */}
 
-            <a
-            href="https://mail.google.com/mail/?view=cm&fs=1&to=sathsarani.22@cse.mrt.ac.lk"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Send me an email"
-            className="text-muted transition-colors hover:text-accent"
-            >
+            <EmailLink className="text-muted transition-colors hover:text-accent">
                 <Mail size={22} />
-            </a>
+            </EmailLink>
           </div>
 
         </motion.div>

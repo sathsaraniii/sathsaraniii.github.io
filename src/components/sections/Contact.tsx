@@ -3,6 +3,8 @@
 
 import { useState, useEffect } from "react";
 
+import EmailLink from "@/components/ui/EmailLink";
+
 import {
   Mail,
   Copy,
@@ -141,13 +143,12 @@ export default function Contact() {
               </p>
 
               {/* Email action */}
-              <a
-                href={`mailto:${contact.email}`}
+                <EmailLink
                 className="relative mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-violet-600 to-indigo-600 px-6 py-3 font-medium text-white transition-all hover:shadow-lg hover:shadow-primary/30"
-              >
-                Send an email
-                <ArrowUpRight size={18} />
-              </a>
+                >
+                    Send an email
+                    <ArrowUpRight size={18} />
+                </EmailLink>
 
             </BentoCard>
           </Reveal>

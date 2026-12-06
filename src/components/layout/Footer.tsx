@@ -4,6 +4,8 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 import { contact } from "@/data/contact";
 
+import EmailLink from "@/components/ui/EmailLink";
+
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -36,13 +38,9 @@ export default function Footer() {
             </a>
           )}
 
-          <a
-            href={`mailto:${contact.email}`}
-            aria-label="Send me an email"
-            className="text-muted transition-colors hover:text-accent"
-          >
-            <Mail size={22} />
-          </a>
+            <EmailLink className="text-muted transition-colors hover:text-accent">
+                <Mail size={22} />
+            </EmailLink>
 
           <a
             href="#home"
