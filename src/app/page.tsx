@@ -1,4 +1,4 @@
-
+import Hero from "@/components/sections/Hero";
 import Navbar from "@/components/layout/Navbar";
 
 export default function Home() {
@@ -8,22 +8,7 @@ export default function Home() {
 
       <main>
 
-        <section
-          id="home"
-          className="flex min-h-screen flex-col items-center justify-center gap-6 px-6 pt-28"
-        >
-          <p className="font-mono text-sm tracking-widest text-accent">
-            HELLO, WORLD
-          </p>
-
-          <h1 className="text-center text-4xl font-bold sm:text-6xl">
-            Sathsarani Amarasinghe
-          </h1>
-
-          <p className="text-center text-xl text-secondary">
-            Software Engineering & Agentic AI
-          </p>
-        </section>
+        <Hero />
 
         <section
           id="about"
