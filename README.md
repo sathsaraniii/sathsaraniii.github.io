@@ -34,3 +34,26 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+
+
+File or folder	Responsibility
+.git/	Git repository history and configuration
+.next/	Automatically generated Next.js development and build files
+node_modules/	Installed project dependencies
+public/	Images, CV PDFs, icons and other static assets
+src/	Application source code
+src/app/	Next.js App Router directory
+page.tsx	Homepage content
+layout.tsx	Shared application structure
+globals.css	Global CSS styles
+.gitignore	Specifies files Git should ignore
+eslint.config.mjs	Code analysis and linting rules
+next.config.ts	Next.js configuration
+next-env.d.ts	Generated Next.js TypeScript declarations
+package.json	Project dependencies and commands
+package-lock.json	Exact resolved dependency versions
+postcss.config.mjs	CSS processing configuration
+tsconfig.json	TypeScript compiler configuration
+README.md	Project documentation
