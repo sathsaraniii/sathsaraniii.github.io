@@ -3,6 +3,8 @@ import Navbar from "@/components/layout/Navbar";
 import About from "@/components/sections/About";
 import Experience from "@/components/sections/Experience";
 import Projects from "@/components/sections/Projects";
+import Contact from "@/components/sections/Contact";
+import Footer from "@/components/layout/Footer";
 
 export default function Home() {
   return (
@@ -10,20 +12,14 @@ export default function Home() {
       <Navbar />
 
       <main>
-
         <Hero />
         <About />
         <Experience />
         <Projects />
-
-        <section
-          id="contact"
-          className="flex min-h-screen scroll-mt-28 items-center justify-center"
-        >
-          <h2 className="text-4xl font-bold">Contact</h2>
-        </section>
-
+        <Contact />
       </main>
+
+      <Footer />
     </>
   );
 }
