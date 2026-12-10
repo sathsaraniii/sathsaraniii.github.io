@@ -1,22 +1,24 @@
 "use client";
 
-import { motion, MotionConfig } from "motion/react";
+import { motion, MotionConfig, useReducedMotion } from "motion/react";
 
-import { ArrowUpRight, Mail } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { Download, Mail } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 import HeroVisual from "@/components/sections/HeroVisual";
 
 import EmailLink from "@/components/ui/EmailLink";
+import { contact } from "@/data/contact";
 
 export default function Hero() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <MotionConfig reducedMotion="user">
     <section
       id="home"
       className="relative flex min-h-screen items-center overflow-hidden px-6 pb-16 pt-32"
     >
-
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-2">
 
         {/* Left column: Hero content */}
@@ -36,46 +38,68 @@ export default function Hero() {
             </p>
           </div>
 
-          <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-6xl lg:text-7xl">
+          <motion.h1
+            initial="rest"
+            whileHover={reduceMotion ? undefined : "hover"}
+            variants={{ rest: {}, hover: {} }}
+            className="text-4xl font-bold leading-tight tracking-tight sm:text-6xl lg:text-7xl"
+          >
             I&apos;m Sathsarani
-            <span className="block bg-linear-to-r from-accent to-secondary bg-clip-text text-transparent">
+            <motion.span
+              variants={{
+                rest: { filter: "brightness(1)" },
+                hover: {
+                  filter:
+                    "brightness(1.1) drop-shadow(0 0 16px rgba(139, 92, 246, 0.22)) drop-shadow(0 0 24px rgba(96, 165, 250, 0.12))",
+                },
+              }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.3,
+                ease: "easeOut",
+              }}
+              className="block bg-linear-to-r from-accent to-secondary bg-clip-text text-transparent"
+            >
               Amarasinghe.
-            </span>
-          </h1>
+            </motion.span>
+          </motion.h1>
 
-          <h2 className="mt-6 text-xl font-medium text-foreground sm:text-2xl">
-            Software Engineering × Agentic AI
+          <h2 className="mt-6 text-xl font-semibold leading-snug text-foreground sm:text-2xl">
+            Passionate about AI. Driven by Engineering.
           </h2>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            Computer Science and Engineering undergraduate
-            at the University of Moratuwa, passionate about
-            building meaningful software and exploring
-            intelligent systems.
-          </p>
+          <div className="mt-5 max-w-xl space-y-3 text-base leading-relaxed text-muted sm:text-lg">
+            <p>
+              I&apos;m a final-year Computer Science and Engineering
+              undergraduate at the University of Moratuwa, specializing in
+              Data Science and Engineering. My interests lie at the intersection of Agentic AI, Machine
+              Learning and Software Engineering. 
+            </p>
+          </div>
 
           {/* Action buttons */}
           <div className="mt-8 flex flex-wrap gap-4">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-xl bg-linear-to-r from-violet-600 to-indigo-600 px-6 py-3 font-medium text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/30"
+              className="inline-flex items-center justify-center rounded-xl bg-linear-to-r from-violet-600 to-indigo-600 px-6 py-3 font-medium text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/30"
             >
-              Explore my work
-              <ArrowUpRight size={18} />
+              Explore My Work
             </a>
 
             <a
-              href="#contact"
-              className="inline-flex items-center rounded-xl border border-white/15 bg-white/5 px-6 py-3 font-medium transition-all duration-300 hover:border-accent hover:bg-white/10"
+              href={contact.cv}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 font-medium transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:bg-white/10"
             >
-              Contact me
+              Download CV
+              <Download aria-hidden="true" size={18} />
             </a>
           </div>
 
           {/* Social links */}
-          <div className="mt-8 flex items-center gap-5">
+          <div className="mt-8 flex items-center gap-6">
             <a
-              href="https://github.com/sathsaraniii"
+              href={contact.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
@@ -84,16 +108,20 @@ export default function Hero() {
               <FaGithub size={22} />
             </a>
 
-            {/* <a
-              href="mailto:sathsarani.22@cse.mrt.ac.lk"
-              aria-label="Send me an email"
-              className="text-muted transition-colors hover:text-accent"
-            >
-              <Mail size={22} />
-            </a> */}
+            {contact.linkedin && (
+              <a
+                href={contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className="text-muted transition-colors hover:text-accent"
+              >
+                <FaLinkedin size={22} />
+              </a>
+            )}
 
             <EmailLink className="text-muted transition-colors hover:text-accent">
-                <Mail size={22} />
+              <Mail size={22} />
             </EmailLink>
           </div>
 
