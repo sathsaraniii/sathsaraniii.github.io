@@ -4,6 +4,8 @@ import {
   BrainCircuit,
   Globe,
   ChartNoAxesCombined,
+  ServerCog,
+  TrendingUp,
 } from "lucide-react";
 
 import { FaGithub } from "react-icons/fa";
@@ -14,17 +16,21 @@ import type { Project } from "@/data/projects";
 type ProjectCardProps = {
   project: Project;
   onViewDetails: (project: Project) => void;
+  detailsEnabled?: boolean;
 };
 
 const projectIcons = {
   "multi-agent-systems": BrainCircuit,
   "luna-lanka": Globe,
   "health-risk-prediction": ChartNoAxesCombined,
+  "smart-campus": ServerCog,
+  "insurance-intelligence": TrendingUp,
 };
 
 export default function ProjectCard({
   project,
   onViewDetails,
+  detailsEnabled = true,
 }: ProjectCardProps) {
   const Icon =
     projectIcons[project.id as keyof typeof projectIcons] ?? Globe;
@@ -33,7 +39,7 @@ export default function ProjectCard({
     <BentoCard className="flex h-full flex-col">
 
       {/* Project visual */}
-      <div className="relative mb-6 flex h-44 items-center justify-center overflow-hidden rounded-xl border border-primary/20 bg-linear-to-br from-primary/15 via-surface to-secondary/10">
+      <div className="relative mb-4 flex h-36 items-center justify-center overflow-hidden rounded-xl border border-primary/20 bg-linear-to-br from-primary/15 via-surface to-secondary/10 sm:mb-6 sm:h-44">
 
         <div className="hero-grid absolute inset-0" />
 
@@ -55,6 +61,12 @@ export default function ProjectCard({
       <p className="mb-3 font-mono text-xs tracking-wide text-accent">
         {project.categories.join(" / ")}
       </p>
+
+      {project.subtitle && (
+        <p className="mb-2 text-xs font-medium text-secondary">
+          {project.subtitle}
+        </p>
+      )}
 
       {/* Title */}
       <h3 className="text-xl font-semibold leading-snug">
@@ -83,32 +95,45 @@ export default function ProjectCard({
         ))}
 
         {project.technologies.length > 4 && (
-        <button
+        detailsEnabled ? (
+          <button
             type="button"
             onClick={() => onViewDetails(project)}
             aria-label={`View all technologies for ${project.title}`}
             className="cursor-pointer rounded-full border border-border px-3 py-1 text-xs text-muted transition-colors hover:border-primary hover:text-accent"
-        >
+          >
             +{project.technologies.length - 4}
-        </button>
+          </button>
+        ) : (
+          <span className="rounded-full border border-border px-3 py-1 text-xs text-muted">
+            +{project.technologies.length - 4}
+          </span>
+        )
         )}
       </div>
 
       {/* Card footer */}
       <div className="relative mt-auto flex items-center justify-between border-t border-border pt-5">
 
-        <button
-          type="button"
-          onClick={() => onViewDetails(project)}
-          className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-secondary"
-        >
-          View details
-          <ArrowUpRight size={16} />
-        </button>
+        {detailsEnabled ? (
+          <button
+            type="button"
+            onClick={() => onViewDetails(project)}
+            className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-secondary"
+          >
+            View details
+            <ArrowUpRight size={16} />
+          </button>
+        ) : (
+          <span className="inline-flex items-center gap-2 text-sm font-medium text-accent">
+            View details
+            <ArrowUpRight size={16} />
+          </span>
+        )}
 
         <div className="flex items-center gap-3">
 
-          {project.githubUrl && (
+          {detailsEnabled && project.githubUrl && (
             <a
               href={project.githubUrl}
               target="_blank"
@@ -120,7 +145,7 @@ export default function ProjectCard({
             </a>
           )}
 
-          {project.liveUrl && (
+          {detailsEnabled && project.liveUrl && (
             <a
               href={project.liveUrl}
               target="_blank"
