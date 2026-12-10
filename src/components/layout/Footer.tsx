@@ -10,8 +10,8 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="px-6 pb-8 pt-4">
-      <div className="mx-auto max-w-6xl">
+    <footer className="px-6 pb-8 pt-6">
+      <div className="mx-auto max-w-6xl border-t border-border pt-6">
 
         {/* Social links */}
         <div className="mb-6 flex items-center justify-center gap-6">

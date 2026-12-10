@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
+import { motion, useReducedMotion } from "motion/react";
 
 import EmailLink from "@/components/ui/EmailLink";
 
@@ -20,6 +21,33 @@ import BentoCard from "@/components/ui/BentoCard";
 import Reveal from "@/components/ui/Reveal";
 
 import { contact } from "@/data/contact";
+
+function ContactHoverCard({ children }: { children: ReactNode }) {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <motion.div
+      whileHover={
+        reduceMotion
+          ? undefined
+          : {
+              scale: 1.02,
+              y: -4,
+              filter: "drop-shadow(0 8px 18px rgba(139, 92, 246, 0.16))",
+            }
+      }
+      transition={{
+        type: "spring",
+        stiffness: 320,
+        damping: 30,
+        mass: 0.7,
+      }}
+      className="h-full rounded-2xl motion-reduce:transition-none"
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 export default function Contact() {
   const [copyStatus, setCopyStatus] = useState<
@@ -90,7 +118,8 @@ export default function Contact() {
 
           {/* Main email card */}
           <Reveal delay={0.1}>
-            <BentoCard className="flex h-full flex-col justify-center">
+            <ContactHoverCard>
+            <BentoCard className="flex h-full flex-col justify-center motion-reduce:transition-none">
 
               <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl border border-primary/20 bg-primary/10">
                 <Mail size={28} className="text-accent" />
@@ -151,6 +180,7 @@ export default function Contact() {
                 </EmailLink>
 
             </BentoCard>
+            </ContactHoverCard>
           </Reveal>
 
           {/* Social links and location */}
@@ -172,7 +202,8 @@ export default function Contact() {
                       rel="noopener noreferrer"
                       className="block h-full"
                     >
-                      <BentoCard className="h-full">
+                      <ContactHoverCard>
+                      <BentoCard className="h-full motion-reduce:transition-none">
 
                         <div className="flex items-center justify-between gap-4">
 
@@ -205,6 +236,7 @@ export default function Contact() {
                         </div>
 
                       </BentoCard>
+                      </ContactHoverCard>
                     </a>
                   </Reveal>
                 );
@@ -212,7 +244,8 @@ export default function Contact() {
 
             {/* Location */}
             <Reveal delay={0.2}>
-              <BentoCard className="h-full">
+              <ContactHoverCard>
+              <BentoCard className="h-full motion-reduce:transition-none">
 
                 <div className="flex items-center gap-4">
 
@@ -236,6 +269,7 @@ export default function Contact() {
                 </div>
 
               </BentoCard>
+              </ContactHoverCard>
             </Reveal>
 
           </div>
