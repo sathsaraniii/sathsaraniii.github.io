@@ -47,7 +47,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="scroll-mt-24 px-6 py-24 sm:py-32"
+      className="scroll-mt-6 px-6 py-24 sm:scroll-mt-[-8px] sm:py-32"
     >
       <div className="mx-auto max-w-6xl">
 

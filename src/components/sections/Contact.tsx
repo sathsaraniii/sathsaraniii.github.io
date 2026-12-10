@@ -93,7 +93,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-24 overflow-hidden px-6 pt-24 pb-10 sm:pt-32 sm:pb-12"
+      className="relative scroll-mt-6 overflow-hidden px-6 pt-24 pb-10 sm:scroll-mt-[-8px] sm:pt-32 sm:pb-12"
     >
       {/* Decorative background */}
       {/* <div
