@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
@@ -13,11 +13,19 @@ const navLinks = [
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
+    const menuButtonRef = useRef<HTMLButtonElement>(null);
+
     return (
         <header className="fixed inset-x-0 top-0 z-50 px-4 pt-5">
 
         <nav
             aria-label="Main navigation"
+            onKeyDown={(event) => {
+                if (event.key === "Escape" && isOpen) {
+                    setIsOpen(false);
+                    menuButtonRef.current?.focus();
+                }
+            }}
             className="site-navbar-glass mx-auto flex max-w-6xl items-center justify-between rounded-2xl border border-white/10 bg-surface/70 px-6 py-4 shadow-lg backdrop-blur-xl"
         >
 
@@ -52,12 +60,13 @@ export default function Navbar() {
                 </a>
             {/* Mobile menu toggle */}
                 <button
+                    ref={menuButtonRef}
                     type="button"
                     onClick={() => setIsOpen((prev) => !prev)}
                     aria-label={isOpen ? "Close menu" : "Open menu"}
                     aria-expanded={isOpen}
                     aria-controls="mobile-navigation"
-                    className="rounded-lg p-2 text-foreground transition-colors hover:bg-white/10 md:hidden"
+                    className="min-h-11 min-w-11 rounded-lg p-2 text-foreground transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
                 >
                     {isOpen ? <X size={24} /> : <Menu size={24} />}
                 </button>
@@ -66,7 +75,7 @@ export default function Navbar() {
                 <div
                 id="mobile-navigation"
                 hidden={!isOpen}
-                className="mt-4 border-t border-white/10 pt-4 md:hidden"
+                className="mt-4 w-full basis-full border-t border-white/10 pt-4 md:hidden"
                 >
                 <div className="flex flex-col gap-2">
                     {navLinks.map((link) => (
@@ -74,7 +83,7 @@ export default function Navbar() {
                         key={link.href}
                         href={link.href}
                         onClick={() => setIsOpen(false)}
-                        className="rounded-lg px-4 py-3 text-sm font-medium text-muted transition-colors hover:bg-white/5 hover:text-accent"
+                        className="flex min-h-11 items-center rounded-lg px-4 py-3 text-sm font-medium text-muted transition-colors hover:bg-white/5 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                         {link.label}
                     </a>
@@ -83,7 +92,7 @@ export default function Navbar() {
                     <a
                     href="#contact"
                     onClick={() => setIsOpen(false)}
-                    className="mt-2 rounded-xl bg-linear-to-r from-violet-600 to-indigo-600 px-5 py-3 text-center text-sm font-medium text-white"
+                    className="mt-2 flex min-h-11 items-center justify-center rounded-xl bg-linear-to-r from-violet-600 to-indigo-600 px-5 py-3 text-center text-sm font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                     Let&apos;s talk
                     </a>

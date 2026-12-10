@@ -175,6 +175,8 @@ body {
 @media (max-width: 767px) {
   html {
     background-color: var(--background);
+    /* Fixed header top spacing + navbar height + 24px of breathing room. */
+    scroll-padding-top: calc(1.25rem + 4.875rem + 1.5rem);
     background-image:
       linear-gradient(
         rgba(255, 255, 255, 0.035) 1px,
@@ -205,6 +207,20 @@ body {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     background-color: rgba(20, 20, 32, 0.96);
+  }
+
+  .site-navbar-glass {
+    flex-wrap: wrap;
+    min-height: 4.875rem;
+  }
+
+  #education,
+  #experience,
+  #projects,
+  #leadership,
+  #contact {
+    /* These sections add 6rem of top padding before their heading. */
+    scroll-margin-top: -6rem;
   }
 
   .hero-visual-glow {
