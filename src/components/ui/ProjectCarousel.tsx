@@ -261,7 +261,7 @@ export default function ProjectCarousel({
                       : "w-[43%] max-w-[520px]"
                 }`}
               >
-                <div className="h-[510px] sm:h-[540px] lg:h-[560px]">
+                <div className="h-auto sm:h-[540px] lg:h-[560px]">
                   <ProjectCard
                     project={project}
                     onViewDetails={onViewDetails}
