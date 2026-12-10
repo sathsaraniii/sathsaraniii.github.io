@@ -1,9 +1,4 @@
 
-import {
-  BriefcaseBusiness,
-  GraduationCap,
-} from "lucide-react";
-
 import SectionHeading from "@/components/ui/SectionHeading";
 import ExperienceCard from "@/components/ui/ExperienceCard";
 import Reveal from "@/components/ui/Reveal";
@@ -22,8 +17,8 @@ export default function Experience() {
           <SectionHeading
             number="02"
             label="PROFESSIONAL JOURNEY"
-            title="Experience in action."
-            description="My journey through industry, engineering, and academia."
+            title="Experience in action"
+            description="Journey through industry, engineering, and academia."
           />
         </Reveal>
 
@@ -37,36 +32,29 @@ export default function Experience() {
           />
 
           <div className="space-y-8">
-            {experiences.map((experience, index) => {
-              const Icon =
-                experience.type === "industry"
-                  ? BriefcaseBusiness
-                  : GraduationCap;
+            {experiences.map((experience, index) => (
+              <Reveal
+                key={experience.id}
+                delay={index * 0.1}
+              >
+                <div className="relative pl-14 sm:pl-20">
 
-              return (
-                <Reveal
-                  key={experience.id}
-                  delay={index * 0.1}
-                >
-                  <div className="relative pl-14 sm:pl-20">
-
-                    {/* Timeline marker */}
-                    <div className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-full border border-primary/40 bg-background text-accent shadow-[0_0_20px_#8b5cf620] sm:h-12 sm:w-12">
-                      <Icon size={22} />
+                  {/* Timeline marker */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute left-0 top-0 h-10 w-10 rounded-full border border-primary/40 bg-background shadow-[0_0_20px_#8b5cf620] sm:h-12 sm:w-12"
+                  >
+                    <div className="flex h-full w-full items-center justify-center">
+                      <span className="h-2.5 w-2.5 rounded-full bg-accent" />
                     </div>
-
-                    {/* Experience details */}
-                    <ExperienceCard
-                      experience={experience}
-                      defaultExpanded={
-                        experience.type === "industry"
-                      }
-                    />
-
                   </div>
-                </Reveal>
-              );
-            })}
+
+                  {/* Experience details */}
+                  <ExperienceCard experience={experience} />
+
+                </div>
+              </Reveal>
+            ))}
           </div>
 
         </div>
