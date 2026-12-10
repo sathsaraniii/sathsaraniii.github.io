@@ -8,7 +8,7 @@ const navLinks = [
   { label: "Education", href: "#education" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
-  { label: "Leadership", href: "#leadership" },
+  { label: "Extracurriculars", href: "#leadership" },
 ];
 
 export default function Navbar() {

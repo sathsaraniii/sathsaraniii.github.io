@@ -54,7 +54,7 @@ export default function Projects() {
         <Reveal>
           <SectionHeading
             number="03"
-            label="SELECTED WORK"
+            label="SELECTED PROJECTS"
             title="Turning ideas into reality."
             description="A collection of projects exploring software engineering, artificial intelligence, and research."
           />

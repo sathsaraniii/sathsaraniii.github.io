@@ -14,7 +14,7 @@ export default function Leadership() {
         <Reveal>
           <SectionHeading
             number="04"
-            label="LEADERSHIP"
+            label="BEYOND ACADEMICS"
             title="Leadership & Volunteering"
           />
         </Reveal>
