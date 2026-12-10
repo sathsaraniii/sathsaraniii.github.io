@@ -37,7 +37,7 @@ export default function Experience() {
                 key={experience.id}
                 delay={index * 0.1}
               >
-                <div className="relative pl-14 sm:pl-20">
+                <div className="relative pl-12 sm:pl-20">
 
                   {/* Timeline marker */}
                   <div

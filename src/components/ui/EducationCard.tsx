@@ -46,10 +46,10 @@ export default function EducationCard({
       }}
       className="h-full rounded-2xl motion-reduce:transition-none"
     >
-    <BentoCard className="h-full motion-reduce:transition-none">
-      <div className="flex items-start gap-4">
+    <BentoCard className="education-card h-full motion-reduce:transition-none">
+      <div className="grid grid-cols-[3rem_minmax(0,1fr)] items-start gap-x-3 sm:flex sm:gap-4">
         <div
-          className={`flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden sm:h-16 sm:w-16 ${
+          className={`flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden sm:h-16 sm:w-16 ${
             logoSrc
               ? ""
               : "rounded-xl border border-primary/20 bg-primary/10"
@@ -74,8 +74,8 @@ export default function EducationCard({
           )}
         </div>
 
-        <div className="min-w-0 flex-1">
-          <h3 className="text-lg font-semibold leading-snug text-accent">
+        <div className="contents sm:block sm:min-w-0 sm:flex-1">
+          <h3 className="col-start-2 min-w-0 text-base font-semibold leading-snug text-accent sm:text-lg">
             {education.qualification}
           </h3>
 
@@ -85,9 +85,9 @@ export default function EducationCard({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Visit ${education.institution} website`}
-              className="mt-1 inline-flex items-start gap-1.5 text-base font-medium text-foreground transition-colors hover:text-accent"
+              className="col-start-2 mt-1 inline-flex min-w-0 max-w-full items-start gap-1.5 text-base font-medium text-foreground transition-colors hover:text-accent"
             >
-              <span>{education.institution}</span>
+              <span className="min-w-0 break-words">{education.institution}</span>
               <ArrowUpRight
                 aria-hidden="true"
                 size={16}
@@ -95,40 +95,51 @@ export default function EducationCard({
               />
             </a>
           ) : (
-            <p className="mt-1 text-base font-medium text-foreground">
+            <p className="col-start-2 mt-1 min-w-0 text-base font-medium text-foreground">
               {education.institution}
             </p>
           )}
 
-          {education.specialization && (
-            <p className="mt-1 text-sm text-muted">
-              Specializing in {education.specialization}
-            </p>
+          {(education.specialization ||
+            education.minor ||
+            education.academicDetails?.length) && (
+            <div className="col-span-2 mt-4 space-y-1 text-sm text-muted sm:mt-1">
+              {education.specialization && (
+                <p>Specializing in {education.specialization}</p>
+              )}
+
+              {education.minor && <p>Minor in {education.minor}</p>}
+
+              {education.academicDetails?.map((detail) => (
+                <p
+                  key={detail}
+                  className="text-justify leading-relaxed sm:text-left sm:leading-5"
+                >
+                  {detail}
+                </p>
+              ))}
+            </div>
           )}
 
-          {education.minor && (
-            <p className="mt-1 text-sm text-muted">
-              Minor in {education.minor}
-            </p>
-          )}
-
-          {education.academicDetails?.map((detail) => (
-            <p key={detail} className="mt-1 text-sm text-muted">
-              {detail}
-            </p>
-          ))}
-
-          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted sm:text-sm">
+          <div className="col-span-2 mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted sm:col-span-1 sm:text-sm">
             {education.period && (
-              <span className="inline-flex items-center gap-2">
-                <CalendarDays aria-hidden="true" size={15} />
+              <span className="inline-flex min-w-0 items-start gap-2 sm:items-center">
+                <CalendarDays
+                  aria-hidden="true"
+                  size={15}
+                  className="mt-0.5 shrink-0 sm:mt-0"
+                />
                 {education.period}
               </span>
             )}
 
             {education.location && (
-              <span className="inline-flex items-center gap-2">
-                <MapPin aria-hidden="true" size={15} />
+              <span className="inline-flex min-w-0 items-start gap-2 sm:items-center">
+                <MapPin
+                  aria-hidden="true"
+                  size={15}
+                  className="mt-0.5 shrink-0 sm:mt-0"
+                />
                 {education.location}
               </span>
             )}
@@ -154,7 +165,7 @@ export default function EducationCard({
       </div>
 
       {education.cgpa && (
-        <div className="mt-5 text-right sm:hidden">
+        <div className="mt-4 text-center sm:hidden">
           <p className="whitespace-nowrap font-bold text-accent">
             <span className="text-2xl">
               {education.cgpa.split(" / ")[0]}
@@ -171,17 +182,17 @@ export default function EducationCard({
       )}
 
       {education.description && (
-        <p className="mt-5 text-sm leading-relaxed text-muted">
+        <p className="mt-4 text-justify text-sm leading-relaxed text-muted sm:mt-5 sm:text-left">
           {education.description}
         </p>
       )}
 
       {education.achievements && education.achievements.length > 0 && (
-        <div className="mt-5 flex flex-wrap gap-2 border-t border-border pt-5">
+        <div className="mt-4 flex flex-wrap gap-2 border-t border-border pt-4 sm:mt-5 sm:pt-5">
           {education.achievements.map((achievement) => (
             <span
               key={achievement}
-              className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-xs text-accent"
+              className="max-w-full whitespace-normal break-words rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-xs text-accent"
             >
               {achievement}
             </span>

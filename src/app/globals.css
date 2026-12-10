@@ -244,6 +244,19 @@ body {
   }
 }
 
+@media (max-width: 639px) {
+  .education-card {
+    padding: 1rem;
+  }
+
+  .experience-card {
+    padding: 1rem;
+  }
+
+  .leadership-card {
+    padding: 1rem;
+  }
+}
 
 /* bento cards */
 .bento-spotlight {

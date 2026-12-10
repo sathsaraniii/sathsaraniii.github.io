@@ -32,7 +32,7 @@ export default function Education() {
                 key={item.id}
                 delay={index * 0.1}
               >
-                <div className="relative pl-14 sm:pl-20">
+                <div className="relative pl-12 sm:pl-20">
                   <div
                     aria-hidden="true"
                     className="absolute left-0 top-0 h-10 w-10 rounded-full border border-primary/40 bg-background shadow-[0_0_20px_#8b5cf620] sm:h-12 sm:w-12"
