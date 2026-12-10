@@ -27,7 +27,7 @@ export default function Reveal({
         delay: reduceMotion ? 0 : delay,
         ease: "easeOut",
       }}
-      className={className}
+      className={`motion-reveal ${className}`}
     >
       {children}
     </motion.div>

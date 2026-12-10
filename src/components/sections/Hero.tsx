@@ -29,6 +29,7 @@ export default function Hero() {
             duration: 0.7,
             ease: "easeOut",
         }}
+        className="hero-entrance"
         >
           <div className="mb-6 flex items-center gap-3">
             <span className="h-2 w-2 rounded-full bg-accent" />
@@ -136,7 +137,7 @@ export default function Hero() {
             delay: 0.2,
             ease: "easeOut",
         }}
-        className="flex items-center justify-center"
+        className="hero-entrance flex items-center justify-center"
         >
             <HeroVisual />
         </motion.div>

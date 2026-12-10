@@ -43,7 +43,7 @@ export default function ProjectCard({
 
         <div className="hero-grid absolute inset-0" />
 
-        <div className="absolute h-28 w-28 rounded-full bg-primary/20 blur-3xl" />
+        <div className="project-card-glow absolute h-28 w-28 rounded-full bg-primary/20 blur-3xl" />
 
         <Icon
           size={64}

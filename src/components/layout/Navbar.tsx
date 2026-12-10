@@ -18,7 +18,7 @@ export default function Navbar() {
 
         <nav
             aria-label="Main navigation"
-            className="mx-auto flex max-w-6xl items-center justify-between rounded-2xl border border-white/10 bg-surface/70 px-6 py-4 shadow-lg backdrop-blur-xl"
+            className="site-navbar-glass mx-auto flex max-w-6xl items-center justify-between rounded-2xl border border-white/10 bg-surface/70 px-6 py-4 shadow-lg backdrop-blur-xl"
         >
 
             {/* Personal logo */}

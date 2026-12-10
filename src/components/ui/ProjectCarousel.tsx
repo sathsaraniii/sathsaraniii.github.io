@@ -159,7 +159,7 @@ export default function ProjectCarousel({
               ? "h-[540px] max-w-4xl"
               : "h-[560px] max-w-6xl"
         }`}
-        style={{ perspective: "1400px" }}
+        style={layout === "desktop" ? { perspective: "1400px" } : undefined}
       >
         <AnimatePresence initial={false}>
           {projects.map((project, index) => {
@@ -203,13 +203,13 @@ export default function ProjectCarousel({
                   ? 0.82
                   : 0.5;
             const rotation =
-              absoluteOffset === 0
+              layout !== "desktop"
                 ? 0
-                : absoluteOffset === 1
-                  ? layout === "mobile"
-                    ? 8
-                    : 14
-                  : 26;
+                : absoluteOffset === 0
+                  ? 0
+                  : absoluteOffset === 1
+                    ? 14
+                    : 26;
             const brightness =
               absoluteOffset === 0
                 ? 1
@@ -238,7 +238,10 @@ export default function ProjectCarousel({
                   scale,
                   opacity,
                   rotateY: offset === 0 ? 0 : offset > 0 ? -rotation : rotation,
-                  filter: `brightness(${brightness})`,
+                  filter:
+                    layout === "desktop"
+                      ? `brightness(${brightness})`
+                      : "none",
                 }}
                 transition={spring}
                 initial={false}
