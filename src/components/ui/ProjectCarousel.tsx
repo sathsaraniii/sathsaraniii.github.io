@@ -6,11 +6,7 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import ProjectCard from "@/components/ui/ProjectCard";
@@ -21,7 +17,11 @@ type ProjectCarouselProps = {
   onViewDetails: (project: Project) => void;
 };
 
-type CarouselLayout = "mobile" | "tablet" | "desktop";
+type CarouselLayout = "compact" | "mobile" | "tablet" | "desktop";
+
+function circularIndex(position: number, length: number) {
+  return ((position % length) + length) % length;
+}
 
 function circularOffset(index: number, activeIndex: number, length: number) {
   if (length <= 1) return 0;
@@ -39,7 +39,8 @@ export default function ProjectCarousel({
   projects,
   onViewDetails,
 }: ProjectCarouselProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  // Keep positions continuous so a visible instance keeps its key across wraparound.
+  const [position, setPosition] = useState(0);
   const [layout, setLayout] = useState<CarouselLayout>("desktop");
   const reduceMotion = useReducedMotion();
   const dragStart = useRef<{ x: number; y: number } | null>(null);
@@ -47,31 +48,33 @@ export default function ProjectCarousel({
   const suppressClickUntil = useRef(0);
 
   useEffect(() => {
+    const compactQuery = window.matchMedia("(max-width: 479px)");
     const mobileQuery = window.matchMedia("(max-width: 639px)");
     const tabletQuery = window.matchMedia("(max-width: 1023px)");
 
     function updateLayout() {
-      if (mobileQuery.matches) setLayout("mobile");
+      if (compactQuery.matches) setLayout("compact");
+      else if (mobileQuery.matches) setLayout("mobile");
       else if (tabletQuery.matches) setLayout("tablet");
       else setLayout("desktop");
     }
 
     updateLayout();
+    compactQuery.addEventListener("change", updateLayout);
     mobileQuery.addEventListener("change", updateLayout);
     tabletQuery.addEventListener("change", updateLayout);
 
     return () => {
+      compactQuery.removeEventListener("change", updateLayout);
       mobileQuery.removeEventListener("change", updateLayout);
       tabletQuery.removeEventListener("change", updateLayout);
     };
   }, []);
 
-  function navigate(direction: -1 | 1) {
+  function navigate(offset: number) {
     if (projects.length < 2) return;
 
-    setActiveIndex((current) =>
-      (current + direction + projects.length) % projects.length
-    );
+    setPosition((current) => current + offset);
   }
 
   function handlePointerDown(event: ReactPointerEvent<HTMLDivElement>) {
@@ -131,6 +134,16 @@ export default function ProjectCarousel({
     );
   }
 
+  const activeIndex = circularIndex(position, projects.length);
+  const layoutRadius = layout === "desktop" ? 2 : layout === "compact" ? 0 : 1;
+  const radius = Math.min(layoutRadius, Math.floor(projects.length / 2));
+  const cardWidth = {
+    compact: "w-full",
+    mobile: "w-[72%]",
+    tablet: "w-[60%] max-w-[480px]",
+    desktop: "w-[40%] max-w-[520px]",
+  }[layout];
+
   const spring = reduceMotion
     ? { duration: 0 }
     : { type: "spring" as const, stiffness: 280, damping: 32, mass: 0.8 };
@@ -152,129 +165,75 @@ export default function ProjectCarousel({
       className="relative outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-4 focus-visible:ring-offset-background"
     >
       <div
-        className={`relative mx-auto touch-pan-y overflow-hidden ${
-          layout === "mobile"
-            ? "h-[510px] w-full"
-            : layout === "tablet"
-              ? "h-[540px] max-w-4xl"
-              : "h-[560px] max-w-6xl"
-        }`}
-        style={layout === "desktop" ? { perspective: "1400px" } : undefined}
+        className="grid touch-pan-y grid-cols-1 justify-items-center py-5 [container-type:inline-size] max-[480px]:min-h-[clamp(460px,calc(820px-90vw),530px)] max-[480px]:content-center"
+        style={layout === "desktop" ? { perspective: "2200px" } : undefined}
       >
-        <AnimatePresence initial={false}>
-          {projects.map((project, index) => {
-            const offset = circularOffset(
-              index,
-              activeIndex,
-              projects.length
-            );
-            const absoluteOffset = Math.abs(offset);
+        {Array.from({ length: 2 * radius + 1 }, (_, slot) => {
+          const offset = slot - radius;
+          const instance = position + offset;
+          const project = projects[circularIndex(instance, projects.length)];
+          const absoluteOffset = Math.abs(offset);
+          // In an even collection the two opposite ends can share one project.
+          const isMirror = offset * 2 === -projects.length;
 
-            if (
-              (layout === "mobile" || layout === "tablet") &&
-              absoluteOffset > 1
-            ) {
-              return null;
-            }
+          const isCenter = offset === 0;
+          const isOuter = absoluteOffset === 2;
+          const scale = isCenter ? 1 : isOuter ? 0.7 : layout === "mobile" ? 0.82 : 0.88;
+          const rotation = isOuter ? 19 : 10;
+          const brightness = isCenter ? 1 : isOuter ? 0.62 : 0.8;
 
-            if (layout === "desktop" && absoluteOffset > 2) {
-              return null;
-            }
+          // Place each outside edge relative to the stage (cqw), subtracting
+          // half the scaled card width (%). Reserve room for perspective.
+          const edge = layout !== "desktop" ? 49 : isOuter ? 46 : 35;
+          const direction = Math.sign(offset);
+          const x = `calc(${direction * edge}cqw - ${direction * scale * 50}%)`;
 
-            const isCenter = offset === 0;
-            const xFactor =
-              layout === "mobile"
-                ? 82
-                : layout === "tablet"
-                  ? 72
-                  : 78;
-            const scale =
-              absoluteOffset === 0
-                ? 1
-                : absoluteOffset === 1
-                  ? layout === "mobile"
-                    ? 0.82
-                    : 0.84
-                  : 0.64;
-            const opacity =
-              absoluteOffset === 0
-                ? 1
-                : absoluteOffset === 1
-                  ? 0.82
-                  : 0.5;
-            const rotation =
-              layout !== "desktop"
-                ? 0
-                : absoluteOffset === 0
-                  ? 0
-                  : absoluteOffset === 1
-                    ? 14
-                    : 26;
-            const brightness =
-              absoluteOffset === 0
-                ? 1
-                : absoluteOffset === 1
-                  ? 0.88
-                  : 0.62;
-
-            return (
-              <motion.div
-                key={project.id}
-                role={isCenter ? "group" : "button"}
-                aria-label={
-                  isCenter
-                    ? `${project.title}, active project`
-                    : `Bring ${project.title} into focus`
-                }
-                aria-current={isCenter ? "true" : undefined}
-                tabIndex={isCenter ? 0 : -1}
-                onClick={() => {
-                  if (Date.now() < suppressClickUntil.current) return;
-                  if (!isCenter) setActiveIndex(index);
-                }}
-                animate={{
-                  x: `calc(-50% + ${offset * xFactor}%)`,
-                  y: "-50%",
-                  scale,
-                  opacity,
-                  rotateY: offset === 0 ? 0 : offset > 0 ? -rotation : rotation,
-                  filter:
-                    layout === "desktop"
-                      ? `brightness(${brightness})`
-                      : "none",
-                }}
-                transition={spring}
-                initial={false}
-                style={{
-                  left: "50%",
-                  zIndex: 10 - absoluteOffset,
-                  transformOrigin:
-                    offset < 0 ? "right center" : "left center",
-                }}
-                className={`absolute top-1/2 cursor-${
-                  isCenter ? "default" : "pointer"
-                } ${
-                  layout === "mobile"
-                    ? "w-[82%]"
-                    : layout === "tablet"
-                      ? "w-[58%]"
-                      : "w-[43%] max-w-[520px]"
-                }`}
-              >
-                <div className="h-auto sm:h-[540px] lg:h-[560px]">
-                  <ProjectCard
-                    project={project}
-                    onViewDetails={onViewDetails}
-                    detailsEnabled={isCenter}
-                  />
-                </div>
-              </motion.div>
-            );
-          })}
-        </AnimatePresence>
+          return (
+            <motion.div
+              key={instance}
+              aria-hidden={isMirror || undefined}
+              role={isMirror ? undefined : isCenter ? "group" : "button"}
+              aria-label={
+                isMirror ? undefined : isCenter
+                  ? `${project.title}, active project`
+                  : `Bring ${project.title} into focus`
+              }
+              aria-current={isCenter ? "true" : undefined}
+              tabIndex={isMirror ? undefined : isCenter ? 0 : -1}
+              onClick={() => {
+                if (Date.now() < suppressClickUntil.current) return;
+                if (!isCenter) navigate(offset);
+              }}
+              animate={{
+                x,
+                scale,
+                opacity: isCenter ? 1 : isOuter ? 0.72 : layout === "desktop" ? 1 : 0.82,
+                rotateY: layout === "desktop" ? -direction * rotation : 0,
+                filter:
+                  layout === "desktop"
+                    ? `brightness(${brightness})`
+                    : "none",
+              }}
+              transition={spring}
+              initial={false}
+              style={{
+                zIndex: 10 - absoluteOffset,
+              }}
+              className={`relative col-start-1 row-start-1 min-w-0 cursor-${
+                isCenter ? "default" : "pointer"
+              } ${cardWidth}`}
+            >
+              <ProjectCard
+                project={project}
+                onViewDetails={onViewDetails}
+                detailsEnabled={isCenter}
+              />
+            </motion.div>
+          );
+        })}
       </div>
 
-      <div className="mt-2 flex items-center justify-center gap-4">
+      <div className="mt-2 flex items-center justify-center gap-2 min-[360px]:gap-4">
         <button
           type="button"
           onClick={() => navigate(-1)}
@@ -288,7 +247,7 @@ export default function ProjectCarousel({
         <div
           role="tablist"
           aria-label="Choose project"
-          className="flex items-center gap-2"
+          className="flex items-center gap-1.5 min-[360px]:gap-2"
         >
           {projects.map((project, index) => (
             <button
@@ -297,7 +256,7 @@ export default function ProjectCarousel({
               role="tab"
               aria-label={`Show ${project.title}`}
               aria-selected={index === activeIndex}
-              onClick={() => setActiveIndex(index)}
+              onClick={() => navigate(circularOffset(index, activeIndex, projects.length))}
               className={`cursor-pointer rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 index === activeIndex
                   ? "h-2 w-8 bg-primary"

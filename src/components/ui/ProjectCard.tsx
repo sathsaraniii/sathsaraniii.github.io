@@ -48,7 +48,7 @@ export default function ProjectCard({
   return (
     <BentoCard className="project-card flex h-full flex-col">
       <div className="relative">
-        <div className="relative mb-4 hidden h-36 items-center justify-center overflow-hidden rounded-xl border border-primary/20 bg-linear-to-br from-primary/15 via-surface to-secondary/10 sm:mb-6 sm:flex sm:h-44">
+        <div className="relative mb-4 hidden h-36 items-center justify-center overflow-hidden rounded-xl border border-primary/20 bg-linear-to-br from-primary/15 via-surface to-secondary/10 sm:flex lg:h-40">
           <div className="hero-grid absolute inset-0" />
 
           <div className="project-card-glow absolute h-28 w-28 rounded-full bg-primary/20 blur-3xl" />
@@ -93,7 +93,7 @@ export default function ProjectCard({
       </p>
 
       {/* Technologies */}
-      <div className="mb-4 mt-4 flex flex-wrap gap-2 sm:mb-6 sm:mt-5">
+      <div className="my-4 flex flex-wrap gap-2">
         {project.technologies.slice(0, 4).map((tech) => (
           <span
             key={tech}
@@ -122,7 +122,7 @@ export default function ProjectCard({
       </div>
 
       {/* Card footer */}
-      <div className="relative mt-auto flex items-center justify-between border-t border-border pt-4 sm:pt-5">
+      <div className="relative mt-auto flex items-center justify-between border-t border-border pt-4">
 
         {detailsEnabled ? (
           <button

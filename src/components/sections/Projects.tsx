@@ -43,7 +43,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="scroll-mt-6 px-6 py-24 sm:scroll-mt-[-8px] sm:py-32"
+      className="overflow-x-clip scroll-mt-6 px-6 py-24 sm:scroll-mt-[-8px] sm:py-32"
     >
       <div className="mx-auto max-w-6xl">
 
@@ -81,15 +81,15 @@ export default function Projects() {
           </div>
         </Reveal>
 
-        <Reveal>
-          <ProjectCarousel
-            key={activeFilter}
-            projects={filteredProjects}
-            onViewDetails={handleViewDetails}
-          />
-        </Reveal>
-
       </div>
+
+      <Reveal className="mx-auto max-w-[1440px]">
+        <ProjectCarousel
+          key={activeFilter}
+          projects={filteredProjects}
+          onViewDetails={handleViewDetails}
+        />
+      </Reveal>
 
       <AnimatePresence>
         {selectedProject && (
