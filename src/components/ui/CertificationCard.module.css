@@ -1,0 +1,37 @@
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    border-color: rgb(139 92 246 / 50%);
+    box-shadow: 0 8px 20px rgb(139 92 246 / 14%);
+  }
+
+  .card a:hover {
+    color: #e9d5ff;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card {
+      transition: transform 240ms ease-out, border-color 200ms, box-shadow 200ms;
+    }
+
+    .card:hover {
+      transform: translateY(-4px) scale(1.015);
+    }
+
+    .card a {
+      transition: color 200ms;
+    }
+
+    .card a:hover svg {
+      transform: translate(2px, -2px);
+    }
+
+    .card a svg,
+    .card > [aria-hidden] > * {
+      transition: transform 240ms ease-out;
+    }
+
+    .card:hover > [aria-hidden] > * {
+      transform: scale(1.06);
+    }
+  }
+}

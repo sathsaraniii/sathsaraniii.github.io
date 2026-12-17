@@ -13,7 +13,7 @@ export default function Leadership() {
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <SectionHeading
-            number="05"
+            number="06"
             label="BEYOND ACADEMICS"
             title="Leadership & Volunteering"
           />
