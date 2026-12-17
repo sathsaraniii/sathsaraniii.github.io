@@ -15,7 +15,7 @@ import {
 
 import { FaGithub } from "react-icons/fa";
 
-import BentoCard from "@/components/ui/BentoCard";
+import styles from "./ProjectCarousel.module.css";
 import type { Project } from "@/data/projects";
 
 type ProjectCardProps = {
@@ -46,9 +46,11 @@ export default function ProjectCard({
     projectIcons[project.id as keyof typeof projectIcons] ?? Globe;
 
   return (
-    <BentoCard className="project-card flex h-full flex-col">
+    <div
+      className={`${styles.card} project-card relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface p-6`}
+    >
       <div className="relative">
-        <div className="relative mb-4 hidden h-36 items-center justify-center overflow-hidden rounded-xl border border-primary/20 bg-linear-to-br from-primary/15 via-surface to-secondary/10 sm:flex lg:h-40">
+        <div className={`${styles.illustration} relative mb-4 hidden h-36 items-center justify-center overflow-hidden rounded-xl border border-primary/20 bg-linear-to-br from-primary/15 via-surface to-secondary/10 sm:flex lg:h-40`}>
           <div className="hero-grid absolute inset-0" />
 
           <div className="project-card-glow absolute h-28 w-28 rounded-full bg-primary/20 blur-3xl" />
@@ -56,7 +58,7 @@ export default function ProjectCard({
           <Icon
             size={64}
             strokeWidth={1.5}
-            className="relative text-accent transition-transform duration-500 group-hover:scale-110"
+            className={`${styles.artwork} relative text-accent`}
           />
         </div>
 
@@ -65,9 +67,11 @@ export default function ProjectCard({
             {project.categories.join(" / ")}
           </p>
 
-          <span className="shrink-0 rounded-full border border-white/10 bg-background/80 px-3 py-1 text-xs text-muted sm:absolute sm:right-3 sm:top-3">
-            {project.status}
-          </span>
+          {project.status === "Ongoing" && (
+            <span className="shrink-0 rounded-full border border-white/10 bg-background/80 px-3 py-1 text-xs text-muted sm:absolute sm:right-3 sm:top-3">
+              {project.status}
+            </span>
+          )}
         </div>
       </div>
 
@@ -93,7 +97,7 @@ export default function ProjectCard({
       </p>
 
       {/* Technologies */}
-      <div className="my-4 flex flex-wrap gap-2">
+      <div className={`${styles.badges} my-4 flex flex-wrap gap-2`}>
         {project.technologies.slice(0, 4).map((tech) => (
           <span
             key={tech}
@@ -109,7 +113,7 @@ export default function ProjectCard({
             type="button"
             onClick={() => onViewDetails(project)}
             aria-label={`View all technologies for ${project.title}`}
-            className="cursor-pointer rounded-full border border-border px-3 py-1 text-xs text-muted transition-colors hover:border-primary hover:text-accent"
+            className="cursor-pointer rounded-full border border-border px-3 py-1 text-xs text-muted"
           >
             +{project.technologies.length - 4}
           </button>
@@ -122,13 +126,13 @@ export default function ProjectCard({
       </div>
 
       {/* Card footer */}
-      <div className="relative mt-auto flex items-center justify-between border-t border-border pt-4">
+      <div className={`${styles.actions} relative mt-auto flex items-center justify-between border-t border-border pt-4`}>
 
         {detailsEnabled ? (
           <button
             type="button"
             onClick={() => onViewDetails(project)}
-            className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-secondary"
+            className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-accent"
           >
             View details
             <ArrowUpRight size={16} />
@@ -148,7 +152,7 @@ export default function ProjectCard({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`GitHub repository for ${project.title}`}
-              className="text-muted transition-colors hover:text-accent"
+              className="text-muted"
             >
               <FaGithub size={20} />
             </a>
@@ -160,7 +164,7 @@ export default function ProjectCard({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Live website for ${project.title}`}
-              className="text-muted transition-colors hover:text-accent"
+              className="text-muted"
             >
               <Globe size={20} />
             </a>
@@ -169,6 +173,6 @@ export default function ProjectCard({
         </div>
       </div>
 
-    </BentoCard>
+    </div>
   );
 }

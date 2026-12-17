@@ -26,7 +26,7 @@ export default function Projects() {
             number="03"
             label="SELECTED PROJECTS"
             title="Turning ideas into reality."
-            description="A collection of projects exploring software engineering, artificial intelligence, and research."
+            description="A collection of projects exploring software engineering, machine learning, and artificial intelligence."
           />
         </Reveal>
       </div>

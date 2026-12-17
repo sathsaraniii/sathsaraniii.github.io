@@ -1,0 +1,135 @@
+/* Motion positions the slot. Hover transforms only its inner surface. */
+.card {
+  transition: transform 260ms ease-out, opacity 220ms, filter 220ms,
+    border-color 220ms, box-shadow 220ms;
+}
+
+.slot[data-depth="0"] .card {
+  box-shadow: 0 0 0 1px rgb(139 92 246 / 30%);
+}
+
+.slot[data-depth="1"] .card {
+  opacity: 0.82;
+}
+
+@media (min-width: 1024px) {
+  .slot[data-depth="1"] .card {
+    opacity: 0.97;
+    filter: brightness(0.8);
+  }
+
+  .slot[data-depth="2"] .card {
+    opacity: 0.72;
+    filter: brightness(0.62);
+  }
+}
+
+.artwork,
+.actions button svg {
+  transition: transform 240ms ease-out, color 200ms;
+}
+
+.illustration::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgb(139 92 246 / 18%), transparent 45%);
+  opacity: 0;
+  transition: opacity 240ms;
+}
+
+.badges > *,
+.actions :is(button, a),
+.controls button {
+  transition: color 180ms, background-color 180ms, border-color 180ms,
+    box-shadow 180ms, transform 180ms, width 300ms;
+}
+
+.card :is(button, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .slot[data-depth="0"]:hover .card {
+    border-color: var(--primary);
+    box-shadow: 0 6px 22px rgb(139 92 246 / 22%);
+  }
+
+  .slot:not([data-depth="0"]):hover .card {
+    opacity: 1;
+    filter: brightness(1.04);
+    border-color: rgb(139 92 246 / 65%);
+  }
+
+  .slot[data-depth="0"] .illustration:hover::before {
+    opacity: 1;
+  }
+
+  .slot[data-depth="0"] .illustration:hover .artwork {
+    color: #d8b4fe;
+  }
+
+  .badges > :hover {
+    border-color: rgb(139 92 246 / 60%);
+    background-color: rgb(139 92 246 / 20%);
+  }
+
+  .actions button:hover {
+    color: #e9d5ff;
+  }
+
+  .actions a:hover,
+  .controls button:enabled:hover {
+    color: var(--accent);
+    border-color: var(--primary);
+    box-shadow: 0 0 14px rgb(139 92 246 / 32%);
+  }
+
+  .actions a {
+    border-radius: 50%;
+  }
+
+  .controls [role="tab"][aria-selected="false"]:hover {
+    background-color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .slot[data-depth="0"]:hover .card {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .slot[data-depth="0"] .illustration:hover .artwork {
+      transform: scale(1.12);
+    }
+
+    .actions button:hover svg {
+      transform: translate(2px, -2px);
+    }
+
+    .controls button:enabled:hover {
+      transform: scale(1.06);
+    }
+  }
+}
+
+.card :is(button, a):active,
+.controls button:enabled:active {
+  color: var(--foreground);
+  box-shadow: 0 0 0 3px rgb(139 92 246 / 25%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .controls button:enabled:active {
+    transform: scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card *,
+  .illustration::before,
+  .controls button {
+    transition: none;
+  }
+}

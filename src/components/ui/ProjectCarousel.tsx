@@ -17,6 +17,7 @@ import {
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import ProjectCard from "@/components/ui/ProjectCard";
+import styles from "./ProjectCarousel.module.css";
 import type { Project } from "@/data/projects";
 
 type ProjectCarouselProps = {
@@ -68,7 +69,6 @@ function CoverflowCard({
   const isOuter = absoluteOffset === 2;
   const scale = isCenter ? 1 : isOuter ? 0.7 : layout === "mobile" ? 0.82 : 0.88;
   const rotation = isOuter ? 19 : 10;
-  const brightness = isCenter ? 1 : isOuter ? 0.62 : 0.8;
 
   // Place each outside edge relative to the stage (cqw), subtracting
   // half the scaled card width (%). Reserve room for perspective.
@@ -79,6 +79,7 @@ function CoverflowCard({
   return (
     <motion.div
       inert={!present}
+      data-depth={absoluteOffset}
       aria-hidden={isMirror || undefined}
       role={isMirror ? undefined : isCenter ? "group" : "button"}
       aria-label={
@@ -101,12 +102,8 @@ function CoverflowCard({
         z: layout === "desktop" ? -absoluteOffset * 12 : 0,
         x,
         scale,
-        opacity: isCenter ? 1 : isOuter ? 0.72 : layout === "desktop" ? 1 : 0.82,
+        opacity: 1,
         rotateY: layout === "desktop" ? -direction * rotation : 0,
-        filter:
-          layout === "desktop"
-            ? `brightness(${brightness})`
-            : "none",
       }}
       variants={{
         leaving: (step: number) => ({
@@ -120,17 +117,10 @@ function CoverflowCard({
       style={{
         zIndex: present ? 10 - absoluteOffset : 0,
       }}
-      className={`relative col-start-1 row-start-1 min-w-0 ${
+      className={`${styles.slot} relative col-start-1 row-start-1 min-w-0 ${
         isCenter ? "cursor-grab active:cursor-grabbing" : "cursor-pointer"
       } ${cardWidth}`}
     >
-      <motion.span
-        aria-hidden="true"
-        initial={false}
-        animate={{ opacity: isCenter ? 1 : 0 }}
-        transition={{ duration: reduced ? 0 : 0.2 }}
-        className="pointer-events-none absolute inset-0 z-10 rounded-2xl ring-1 ring-primary/30"
-      />
       <ProjectCard
         project={project}
         onViewDetails={onViewDetails}
@@ -326,13 +316,13 @@ export default function ProjectCarousel({
         </AnimatePresence>
       </motion.div>
 
-      <div className="mt-2 flex items-center justify-center gap-2 min-[360px]:gap-4">
+      <div className={`${styles.controls} mt-2 flex items-center justify-center gap-2 min-[360px]:gap-4`}>
         <button
           type="button"
           onClick={() => navigate(-1)}
           disabled={projects.length < 2}
           aria-label="Previous project"
-          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-muted transition-colors focus-visible:ring-2 focus-visible:ring-accent motion-safe:active:scale-95 hover:border-primary/60 hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-muted focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ArrowLeft size={19} />
         </button>
@@ -350,10 +340,10 @@ export default function ProjectCarousel({
               aria-label={`Show ${project.title}`}
               aria-selected={index === activeIndex}
               onClick={() => navigate(circularOffset(index, activeIndex, projects.length))}
-              className={`cursor-pointer rounded-full transition-all duration-300 motion-reduce:transition-none motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+              className={`cursor-pointer rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 index === activeIndex
                   ? "h-2 w-8 bg-primary"
-                  : "h-2 w-2 bg-border hover:bg-muted"
+                  : "h-2 w-2 bg-border"
               }`}
             />
           ))}
@@ -364,7 +354,7 @@ export default function ProjectCarousel({
           onClick={() => navigate(1)}
           disabled={projects.length < 2}
           aria-label="Next project"
-          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-muted transition-colors focus-visible:ring-2 focus-visible:ring-accent motion-safe:active:scale-95 hover:border-primary/60 hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-muted focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ArrowRight size={19} />
         </button>
