@@ -126,7 +126,7 @@ export default function ProjectCarousel({
   if (projects.length === 0) {
     return (
       <div className="rounded-2xl border border-border bg-surface p-8 text-center text-muted">
-        No projects match this category yet.
+        No projects match this filter yet.
       </div>
     );
   }

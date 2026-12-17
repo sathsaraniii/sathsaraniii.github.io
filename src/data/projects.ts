@@ -4,7 +4,8 @@ export type ProjectCategory =
   | "AI / ML"
   | "Research";
 
-export type ProjectType = "Academic" | "Non-Academic";
+export const projectTypes = ["Academic", "Non-Academic"] as const;
+export type ProjectType = (typeof projectTypes)[number];
 
 export type Project = {
   projectType: ProjectType;
@@ -151,7 +152,7 @@ export const projects: Project[] = [
   },
   {
     id: "insurance-intelligence",
-    projectType: "Academic",
+    projectType: "Non-Academic",
     title: "Insurance Agent Performance Intelligence Platform",
     period: "May 2025",
     categories: ["AI / ML"],
@@ -174,7 +175,7 @@ export const projects: Project[] = [
   },
   {
     id: "python-explainer",
-    projectType: "Academic",
+    projectType: "Non-Academic",
     title: "AI Python Code Explainer",
     period: "Aug 2025 – Oct 2025",
     categories: ["AI / ML", "Software Engineering"],

@@ -11,18 +11,14 @@ import ProjectCarousel from "@/components/ui/ProjectCarousel";
 
 import {
   projects,
+  projectTypes,
   type Project,
-  type ProjectCategory,
+  type ProjectType,
 } from "@/data/projects";
 
-type Filter = "All Projects" | ProjectCategory;
+type Filter = "All Projects" | ProjectType;
 
-const filters: Filter[] = [
-  "All Projects",
-  "Software Engineering",
-  "AI / ML",
-  "Research",
-];
+const filters: Filter[] = ["All Projects", ...projectTypes];
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] =
@@ -33,7 +29,7 @@ export default function Projects() {
   const filteredProjects = projects.filter(
     (project) =>
       activeFilter === "All Projects" ||
-      project.categories.includes(activeFilter)
+      project.projectType === activeFilter
   );
 
   function handleViewDetails(project: Project) {
@@ -60,12 +56,12 @@ export default function Projects() {
           />
         </Reveal>
 
-        {/* Category filters */}
+        {/* Project type filters */}
         <Reveal>
           <div
             role="group"
-            aria-label="Filter projects by category"
-            className="mb-8 flex flex-wrap gap-3"
+            aria-label="Filter projects by type"
+            className="mb-8 flex flex-wrap justify-center gap-3"
           >
             {filters.map((filter) => (
               <button
