@@ -4,11 +4,7 @@ export type ProjectCategory =
   | "AI / ML"
   | "Research";
 
-export const projectTypes = ["Academic", "Non-Academic"] as const;
-export type ProjectType = (typeof projectTypes)[number];
-
 export type Project = {
-  projectType: ProjectType;
   publication?: {
     title: string;
     venue?: string;
@@ -31,7 +27,6 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "multi-agent-systems",
-    projectType: "Academic",
     title: "Engineering Emergent Behaviours in Multi-Agent LLM Systems",
     subtitle: "Final Year Project (FYP)",
     period: "May 2026 — Present",
@@ -53,7 +48,6 @@ export const projects: Project[] = [
   },
   {
     id: "luna-lanka",
-    projectType: "Non-Academic",
     title: "Luna Lanka — Surf School Web Platform",
     period: "July 2026 — Present",
     categories: ["Software Engineering"],
@@ -78,7 +72,6 @@ export const projects: Project[] = [
   },
   {
     id: "document-assistant",
-    projectType: "Non-Academic",
     title: "Document Intelligence Assistant",
     period: "Dec 2026 – Present",
     categories: ["AI / ML", "Software Engineering"],
@@ -103,7 +96,6 @@ export const projects: Project[] = [
   },
   {
     id: "health-risk-prediction",
-    projectType: "Academic",
     title: "Reproductive Health Risk Prediction Platform",
     period: "July 2025 — November 2025",
     categories: ["AI / ML", "Software Engineering"],
@@ -128,7 +120,6 @@ export const projects: Project[] = [
   },
   {
     id: "smart-campus",
-    projectType: "Academic",
     title: "Smart Campus Resource Allocation System",
     period: "April 2025 — May 2025",
     categories: ["Software Engineering"],
@@ -152,7 +143,6 @@ export const projects: Project[] = [
   },
   {
     id: "insurance-intelligence",
-    projectType: "Non-Academic",
     title: "Insurance Agent Performance Intelligence Platform",
     period: "May 2025",
     categories: ["AI / ML"],
@@ -175,7 +165,6 @@ export const projects: Project[] = [
   },
   {
     id: "python-explainer",
-    projectType: "Non-Academic",
     title: "AI Python Code Explainer",
     period: "Aug 2025 – Oct 2025",
     categories: ["AI / ML", "Software Engineering"],
@@ -197,7 +186,6 @@ export const projects: Project[] = [
   },
   {
     id: "online-purchasing",
-    projectType: "Academic",
     title: "Online Shopping During Crises in Sri Lanka",
     period: "Mar 2025 – May 2025",
     categories: ["Research"],
@@ -221,7 +209,6 @@ export const projects: Project[] = [
   },
   {
     id: "nanoprocessor",
-    projectType: "Academic",
     title: "4-Bit Nanoprocessor",
     period: "2023",
     categories: ["Software Engineering"],
@@ -242,7 +229,6 @@ export const projects: Project[] = [
   },
   {
     id: "cssp",
-    projectType: "Academic",
     title: "Randomization in Column Subset Selection",
     subtitle: "Research Publication",
     publication: {
