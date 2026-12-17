@@ -107,7 +107,7 @@ export default function Contact() {
 
         <Reveal>
           <SectionHeading
-            number="05"
+            number="06"
             label="LET'S CONNECT"
             title="Let's build something together."
             description="I'm open to career opportunities, interesting projects, research collaborations, and conversations about technology."

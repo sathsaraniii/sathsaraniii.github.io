@@ -1,0 +1,113 @@
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.card {
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.tiles {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: 0.625rem;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 6.25rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: rgb(9 9 15 / 48%);
+  color: #e4e4ef;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.item :is(svg, img) {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.item img {
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+@media (min-width: 960px) {
+  /* Share the middle track so each column stacks under its own first card. */
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr auto auto;
+  }
+
+  .grid > :nth-child(2) {
+    grid-area: 1 / 2 / 3;
+  }
+
+  .grid > :nth-child(3) {
+    grid-area: 2 / 1 / 4;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  .wide .tiles {
+    --column-gap: 1.375rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: var(--column-gap);
+  }
+
+  .wide .item {
+    flex: 0 0 calc((100% - 5 * var(--column-gap)) / 6);
+    min-width: 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    border-color: rgb(139 92 246 / 50%);
+    box-shadow: 0 8px 20px rgb(139 92 246 / 14%);
+  }
+
+  .item:hover {
+    border-color: rgb(139 92 246 / 60%);
+    background: rgb(139 92 246 / 10%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .item {
+      transition: border-color 180ms, background-color 180ms;
+    }
+
+    .item :is(svg, img) {
+      transition: transform 180ms ease-out;
+    }
+
+    .item:hover :is(svg, img) {
+      transform: scale(1.1);
+    }
+  }
+}

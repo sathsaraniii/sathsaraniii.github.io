@@ -8,6 +8,7 @@ const navLinks = [
   { label: "Education", href: "#education" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
   { label: "Extracurriculars", href: "#leadership" },
 ];
 
@@ -26,7 +27,7 @@ export default function Navbar() {
                     menuButtonRef.current?.focus();
                 }
             }}
-            className="site-navbar-glass mx-auto flex max-w-6xl items-center justify-between rounded-2xl border border-white/10 bg-surface/70 px-6 py-4 shadow-lg backdrop-blur-xl"
+            className="site-navbar-glass mx-auto flex max-w-6xl flex-wrap items-center justify-between rounded-2xl border border-white/10 bg-surface/70 px-6 py-4 shadow-lg backdrop-blur-xl"
         >
 
             {/* Personal logo */}
@@ -39,7 +40,7 @@ export default function Navbar() {
             </a>
 
             {/* Desktop navigation links */}
-            <div className="hidden items-center gap-8 md:flex">
+            <div className="hidden items-center gap-5 min-[900px]:flex lg:gap-8">
             {navLinks.map((link) => (
                 <a
                 key={link.href}
@@ -54,7 +55,7 @@ export default function Navbar() {
             {/* Desktop contact button */}
                 <a
                     href="#contact"
-                    className="hidden rounded-xl bg-linear-to-r from-violet-600 to-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:shadow-lg hover:shadow-primary/30 md:inline-flex"
+                    className="hidden rounded-xl bg-linear-to-r from-violet-600 to-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:shadow-lg hover:shadow-primary/30 min-[900px]:inline-flex"
                 >
                     Let&apos;s talk
                 </a>
@@ -66,7 +67,7 @@ export default function Navbar() {
                     aria-label={isOpen ? "Close menu" : "Open menu"}
                     aria-expanded={isOpen}
                     aria-controls="mobile-navigation"
-                    className="min-h-11 min-w-11 rounded-lg p-2 text-foreground transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
+                    className="min-h-11 min-w-11 rounded-lg p-2 text-foreground transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent min-[900px]:hidden"
                 >
                     {isOpen ? <X size={24} /> : <Menu size={24} />}
                 </button>
@@ -75,7 +76,7 @@ export default function Navbar() {
                 <div
                 id="mobile-navigation"
                 hidden={!isOpen}
-                className="mt-4 w-full basis-full border-t border-white/10 pt-4 md:hidden"
+                className="mt-4 max-h-[calc(100dvh-8rem)] w-full basis-full overflow-y-auto border-t border-white/10 pt-4 min-[900px]:hidden"
                 >
                 <div className="flex flex-col gap-2">
                     {navLinks.map((link) => (
