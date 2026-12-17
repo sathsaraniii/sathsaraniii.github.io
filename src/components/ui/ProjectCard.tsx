@@ -2,7 +2,12 @@
 import {
   ArrowUpRight,
   BrainCircuit,
+  ChartScatter,
+  CodeXml,
+  Cpu,
+  FileSearch,
   Globe,
+  Grid3X3,
   ChartNoAxesCombined,
   ServerCog,
   TrendingUp,
@@ -25,6 +30,11 @@ const projectIcons = {
   "health-risk-prediction": ChartNoAxesCombined,
   "smart-campus": ServerCog,
   "insurance-intelligence": TrendingUp,
+  "document-assistant": FileSearch,
+  "python-explainer": CodeXml,
+  "online-purchasing": ChartScatter,
+  nanoprocessor: Cpu,
+  cssp: Grid3X3,
 };
 
 export default function ProjectCard({

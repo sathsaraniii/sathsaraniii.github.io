@@ -4,7 +4,16 @@ export type ProjectCategory =
   | "AI / ML"
   | "Research";
 
+export type ProjectType = "Academic" | "Non-Academic";
+
 export type Project = {
+  projectType: ProjectType;
+  publication?: {
+    title: string;
+    venue?: string;
+    year?: number;
+    url?: string;
+  };
   id: string;
   title: string;
   subtitle?: string;
@@ -21,6 +30,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "multi-agent-systems",
+    projectType: "Academic",
     title: "Engineering Emergent Behaviours in Multi-Agent LLM Systems",
     subtitle: "Final Year Project (FYP)",
     period: "May 2026 — Present",
@@ -42,6 +52,7 @@ export const projects: Project[] = [
   },
   {
     id: "luna-lanka",
+    projectType: "Non-Academic",
     title: "Luna Lanka — Surf School Web Platform",
     period: "July 2026 — Present",
     categories: ["Software Engineering"],
@@ -65,7 +76,33 @@ export const projects: Project[] = [
     liveUrl: "https://www.lunalankasurfschool.com/",
   },
   {
+    id: "document-assistant",
+    projectType: "Non-Academic",
+    title: "Document Intelligence Assistant",
+    period: "Dec 2026 – Present",
+    categories: ["AI / ML", "Software Engineering"],
+    status: "Ongoing",
+    description:
+      "An AI-powered document intelligence assistant using retrieval-augmented generation to retrieve relevant document content and generate context-grounded responses, supported by an evaluation framework.",
+    details: [
+      "Developed a document ingestion and preprocessing pipeline for extracting and chunking PDF content.",
+      "Implemented semantic embeddings using Sentence Transformers and vector storage using Pinecone.",
+      "Developed a retrieval-augmented generation pipeline for context-grounded question answering.",
+      "Integrated RAGAS to evaluate faithfulness, answer relevancy, context precision and context recall.",
+      "Agent-based reasoning, advanced retrieval strategies and FastAPI integration are planned.",
+    ],
+    technologies: [
+      "Python",
+      "RAG",
+      "Sentence Transformers",
+      "Pinecone",
+      "Gemini API",
+      "RAGAS",
+    ],
+  },
+  {
     id: "health-risk-prediction",
+    projectType: "Academic",
     title: "Reproductive Health Risk Prediction Platform",
     period: "July 2025 — November 2025",
     categories: ["AI / ML", "Software Engineering"],
@@ -90,6 +127,7 @@ export const projects: Project[] = [
   },
   {
     id: "smart-campus",
+    projectType: "Academic",
     title: "Smart Campus Resource Allocation System",
     period: "April 2025 — May 2025",
     categories: ["Software Engineering"],
@@ -113,6 +151,7 @@ export const projects: Project[] = [
   },
   {
     id: "insurance-intelligence",
+    projectType: "Academic",
     title: "Insurance Agent Performance Intelligence Platform",
     period: "May 2025",
     categories: ["AI / ML"],
@@ -132,5 +171,100 @@ export const projects: Project[] = [
       "Tailwind CSS",
       "TypeScript",
     ],
+  },
+  {
+    id: "python-explainer",
+    projectType: "Academic",
+    title: "AI Python Code Explainer",
+    period: "Aug 2025 – Oct 2025",
+    categories: ["AI / ML", "Software Engineering"],
+    status: "Completed",
+    description:
+      "An AI-powered platform for analyzing uploaded Python code and generating function-wise explanations using large language models.",
+    details: [
+      "Built an AI-powered platform for uploading Python code and generating function-wise explanations.",
+      "Integrated LLM-based inference to support real-time code analysis and explanation generation.",
+      "Developed a modular frontend-backend architecture for efficient code parsing, user interaction and response delivery.",
+    ],
+    technologies: [
+      "Python",
+      "Gemini API",
+      "React",
+      "Node.js",
+      "Express.js",
+    ],
+  },
+  {
+    id: "online-purchasing",
+    projectType: "Academic",
+    title: "Online Shopping During Crises in Sri Lanka",
+    period: "Mar 2025 – May 2025",
+    categories: ["Research"],
+    status: "Completed",
+    description:
+      "A data science study investigating online purchasing behavior in Sri Lanka during crises using statistical analysis and association rule mining.",
+    details: [
+      "Analyzed survey data to identify behavioral patterns influencing online purchasing during crisis periods.",
+      "Applied hypothesis testing and Apriori rule mining to extract associations across user segments.",
+      "Derived insights on factors driving e-commerce adoption under constrained conditions.",
+    ],
+    technologies: [
+      "Python",
+      "Pandas",
+      "Seaborn",
+      "Statsmodels",
+      "mlxtend",
+      "Hypothesis Testing",
+      "Association Rule Mining",
+    ],
+  },
+  {
+    id: "nanoprocessor",
+    projectType: "Academic",
+    title: "4-Bit Nanoprocessor",
+    period: "2023",
+    categories: ["Software Engineering"],
+    status: "Completed",
+    description:
+      "A custom 4-bit processor designed from scratch in VHDL, simulated and validated on a Basys3 FPGA board.",
+    details: [
+      "Built a small 4-bit processor from the ground up in VHDL.",
+      "Designed and simulated each component, including the register bank, adder/subtractor, program counter, multiplexers and instruction decoder.",
+      "Integrated the individual components into a working processor datapath.",
+      "Ran programs on a Basys3 FPGA board to test the processor on real hardware.",
+    ],
+    technologies: [
+      "VHDL",
+      "Basys3 FPGA",
+    ],
+    githubUrl: "https://github.com/sathsaraniii/Nanoprocessor-Design-Project",
+  },
+  {
+    id: "cssp",
+    projectType: "Academic",
+    title: "Randomization in Column Subset Selection",
+    subtitle: "Research Publication",
+    publication: {
+      title: "Decomposing the Effects of Randomization in Column Subset Selection",
+    },
+    period: "Aug 2026 – Sep 2026",
+    categories: ["Research"],
+    status: "Completed",
+    description:
+      "A study of how randomization affects the accuracy and runtime of low-rank matrix approximations built from a subset of the original columns.",
+    details: [
+      "Compared six pipelines pairing deterministic and randomized SVD with three column selection methods — Osinsky, adaptive randomized pivoting (ARP) and Rejection ARP.",
+      "Held the matrix, target rank and singular vector basis fixed to isolate how randomized column selection affects reconstruction error across repeated trials.",
+      "Measured reconstruction error and runtime across experiments varying target rank, matrix structure and sparsity.",
+    ],
+    technologies: [
+      "Python",
+      "NumPy",
+      "SciPy",
+      "Matplotlib",
+      "Randomized SVD",
+      "Adaptive Randomized Pivoting",
+    ],
+    githubUrl: "https://github.com/sathsaraniii/CSSP",
   },
 ];
