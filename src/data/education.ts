@@ -26,8 +26,8 @@ export const education: EducationItem[] = [
     period: "2023 – 2027 (Expected)",
     level: "university",
     location: "Moratuwa, Sri Lanka",
-    cgpa: "3.80 / 4.00",
-    achievements: ["Dean’s List - Semesters 2, 5 and 6"],
+    cgpa: "3.82 / 4.00",
+    achievements: ["Dean’s List - Semesters 2, 5, 6 and 7"],
   },
   {
     id: "ferguson-high-school",
